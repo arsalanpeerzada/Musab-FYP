@@ -1,0 +1,85 @@
+==============================================================================
+                    COMPLETE SETUP GUIDE FOR VIRGIN COMPUTER
+==============================================================================
+
+This guide assumes the computer has nothing installed (no Python, no libraries).
+Follow these steps in order.
+
+------------------------------------------------------------------------------
+STEP 1: INSTALL PYTHON (CRITICAL STEP)
+------------------------------------------------------------------------------
+1. Open a web browser and go to: https://www.python.org/downloads/
+2. Click the yellow button "Download Python [Version]" (e.g., 3.12.x).
+3. Run the installer file you just downloaded.
+
+*** VERY IMPORTANT ***
+On the very first screen of the installer, look at the bottom.
+You MUST check the box that says:
+    [X] Add python.exe to PATH
+    (or "Add Python to environment variables")
+
+If you do not check this box, the computer will not recognize commands like 'pip'.
+Click "Install Now" and wait for it to finish.
+
+------------------------------------------------------------------------------
+STEP 2: VERIFY INSTALLATION
+------------------------------------------------------------------------------
+1. Press the Windows Key, type "cmd", and press Enter to open Command Prompt.
+2. Type the following command and press Enter:
+    
+    python --version
+
+   If it shows numbers (like "Python 3.12.1"), you are successful.
+   If it says "not recognized", uninstall Python and repeat Step 1 (don't forget the checkbox!).
+
+------------------------------------------------------------------------------
+STEP 3: PREPARE THE PROJECT FILES
+------------------------------------------------------------------------------
+1. Create a folder for your project on the Desktop (e.g., "MyVoiceApp").
+2. Put your python script (e.g., "main.py") inside that folder.
+3. Create a new text file inside that folder named "requirements.txt".
+4. Open "requirements.txt" and paste exactly these three lines:
+
+customtkinter
+pygame
+pyttsx3
+
+5. Save and close the file.
+
+------------------------------------------------------------------------------
+STEP 4: INSTALL THE LIBRARIES
+------------------------------------------------------------------------------
+1. In your Command Prompt window, you need to navigate to your folder.
+   Type "cd" followed by the path to your folder. For example:
+   
+    cd Desktop\MyVoiceApp
+
+2. Once you are in the folder, run this command to install all tools:
+
+    pip install -r requirements.txt
+
+   (Note: If this fails, try: python -m pip install -r requirements.txt)
+
+   Wait for the text to stop scrolling. It should say "Successfully installed..." at the end.
+
+------------------------------------------------------------------------------
+STEP 5: RUN THE APP
+------------------------------------------------------------------------------
+You are now ready. To run your program, type:
+
+    python main.py
+
+(Replace "main.py" with whatever you named your script file).
+
+==============================================================================
+TROUBLESHOOTING
+==============================================================================
+* Error: "pip is not recognized"
+  -> You missed the checkbox in Step 1. Reinstall Python.
+
+* Error: "ModuleNotFoundError: No module named 'tkinter'"
+  -> Tkinter usually comes with Python on Windows. If missing, re-run the Python
+     installer, choose "Modify", and make sure "tcl/tk and IDLE" is checked.
+
+* Error: "Audio driver failed"
+  -> Ensure your speakers are plugged in (Pygame requires an audio device to initialize).
